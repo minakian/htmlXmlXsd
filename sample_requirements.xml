@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<requirements>
+    <requirement id="REQ-001">
+        <title>User Authentication System</title>
+        <priority>High</priority>
+        <category>Security</category>
+        <text>The system shall provide <strong>secure user authentication</strong> using <em>industry-standard</em> protocols. Users must enter credentials in the format <code>username@domain.com</code> with a password containing at least <value>8<unit>characters</unit></value> including <sup>1</sup> uppercase letter, <sub>1</sub> lowercase letter, and <mark>at least 1 special character</mark>. Press <kbd>Ctrl+Alt+L</kbd> to lock the session.</text>
+        <status>Active</status>
+    </requirement>
+
+    <requirement id="REQ-002">
+        <title>Data Validation and Processing</title>
+        <priority>Medium</priority>
+        <category>Data Management</category>
+        <text>All input data shall be validated using <code>regular expressions</code> before processing. The system must reject invalid formats and display <u>clear error messages</u> with helpful instructions. Response time for validation must be less than <value>100<unit>ms</unit></value> in <sup>95%</sup> of cases.
+        <br></br>
+        Example validation output: <samp>Error: Invalid email format detected</samp>
+        <br/>
+        Variable names should follow the pattern: <var>user_input_${field_name}</var></text>
+        <status>Active</status>
+    </requirement>
+
+    <requirement id="REQ-003">
+        <title>API Response Format</title>
+        <priority>High</priority>
+        <category>Integration</category>
+        <text>API responses shall be formatted as <code>JSON</code> objects. <critical>All responses must include these mandatory fields:</critical>
+        <ul>
+        <li><term>status</term> - HTTP status indicator</li>
+        <li><term>data</term> - Response payload</li>
+        <li><term>timestamp</term> - Request timestamp</li>
+        </ul>
+        Error responses must include an additional <code>error_code</code> field with values from <value>1000</value> to <value>9999</value>. The timestamp shall use <acronym>ISO</acronym> 8601 format. Current API version: <version>v2.1.3</version></text>
+        <status>Active</status>
+    </requirement>
+
+    <requirement id="REQ-004">
+        <title>Performance Benchmarks</title>
+        <priority>Medium</priority>
+        <category>Performance</category>
+        <text>The application shall handle concurrent users with these performance criteria:
+        <hr/>
+        <blockquote>
+        Response time must be under <value>2<unit>seconds</unit></value> for <sup>90%</sup> of requests, throughput must support at least <value>1000<unit>requests/second</unit></value>, and uptime must exceed <sup>99.9%</sup> availability.
+        </blockquote>
+        <small>Note: Performance metrics exclude maintenance windows</small></text>
+        <status>Draft</status>
+    </requirement>
+
+    <requirement id="REQ-005">
+        <title>Database Backup System</title>
+        <priority>High</priority>
+        <category>Data Management</category>
+        <text>Database backups shall be performed <strong>automatically</strong> every <value>24<unit>hours</unit></value>. Backup files must be stored in <em>encrypted format</em> using <code>AES-256</code> encryption algorithm.
+        <br></br>
+        The system shall retain:
+        <ol>
+        <li><value>30</value> daily backups</li>
+        <li><value>12</value> monthly backups</li>
+        <li><value>7</value> yearly backups</li>
+        </ol>
+        <deprecated>Legacy MD5 checksums are no longer supported</deprecated> - use <code>SHA-256</code> instead.</text>
+        <status>Active</status>
+    </requirement>
+
+    <requirement id="REQ-006">
+        <title>User Interface Guidelines</title>
+        <priority>Low</priority>
+        <category>UI/UX</category>
+        <text>All user interface elements shall follow <strong>accessibility standards</strong> including <acronym>WCAG</acronym> 2.1 AA compliance. Text contrast ratio must be at least <value>4.5:1</value> for normal text and <value>3:1</value> for large text.
+        <br></br>
+        Interactive elements must support:
+        <ul>
+        <li><strong>Keyboard navigation</strong> using <kbd>Tab</kbd>, <kbd>Enter</kbd>, and <kbd>Space</kbd></li>
+        <li><term>Screen reader</term> compatibility</li>
+        <li><optional>Voice control interfaces (future enhancement)</optional></li>
+        </ul>
+        Reference documentation: <ref>UI-STANDARDS-001</ref></text>
+        <status>Active</status>
+    </requirement>
+
+    <requirement id="REQ-007">
+        <title>Logging and Monitoring</title>
+        <priority>Medium</priority>
+        <category>Operations</category>
+        <text>The system shall generate <strong>comprehensive logs</strong> for all user actions and system events. Log entries must include these fields:
+        <pre>
+{
+  "timestamp": "2025-09-02T14:30:00Z",
+  "user_id": "user123", 
+  "action_type": "LOGIN_ATTEMPT",
+  "result_status": "SUCCESS"
+}
+        </pre>
+        <critical>Critical errors shall trigger immediate alerts</critical> to administrators within <value>5<unit>minutes</unit></value> of occurrence. <del>Email notifications are deprecated</del> - use <term>webhook alerts</term> instead.</text>
+        <status>Active</status>
+    </requirement>
+
+    <requirement id="REQ-008">
+        <title>Mobile Compatibility</title>
+        <priority>High</priority>
+        <category>Compatibility</category>
+        <text>The application shall be <strong>fully responsive</strong> and compatible with mobile devices. Supported screen resolutions range from <value>320<unit>px</unit></value> to <value>1920<unit>px</unit></value> width.
+        <br></br>
+        Touch interfaces must support gesture navigation:
+        <ul>
+        <li><code>swipe</code> - Navigate between screens</li>
+        <li><code>pinch-to-zoom</code> - Scale content</li>
+        <li><code>tap-to-select</code> - Activate elements</li>
+        <li><code>long-press</code> - Context menus</li>
+        </ul>
+        Mathematical formula for touch sensitivity: <formula>sensitivity = pressure × area / time</formula>
+        <br/>
+        <small>Tested on iOS <version>16.0+</version> and Android <version>12.0+</version></small></text>
+        <status>Active</status>
+    </requirement>
+
+    <requirement id="REQ-009">
+        <title>External Integration Requirements</title>
+        <priority>Medium</priority>
+        <category>Integration</category>
+        <text>The system shall integrate with external services using <acronym>REST</acronym> APIs. All endpoints must be documented at <url>https://api.example.com/docs</url>.
+        <br></br>
+        Authentication tokens expire after <value>1<unit>hour</unit></value> and must be refreshed automatically. See integration guide: <link href="https://docs.example.com/integration">External API Documentation</link>
+        <br></br>
+        <todo>Add support for GraphQL endpoints in future release</todo>
+        <br/>
+        Configuration file location: <samp>/etc/app/config.json</samp></text>
+        <status>Active</status>
+    </requirement>
+
+    <requirement id="REQ-010">
+        <title>Security and Compliance</title>
+        <priority>Critical</priority>
+        <category>Security</category>
+        <text>The application must comply with <acronym>GDPR</acronym>, <acronym>HIPAA</acronym>, and <acronym>SOC</acronym> 2 standards. <mark>All sensitive data must be encrypted</mark> both in transit and at rest.
+        <br></br>
+        Security measures include:
+        <blockquote>
+        Data encryption using <code>TLS 1.3</code> for transmission and <code>AES-256-GCM</code> for storage. Session tokens expire after <value>30<unit>minutes</unit></value> of inactivity.
+        </blockquote>
+        <critical>Security vulnerabilities must be patched within 24 hours of discovery</critical>
+        <br></br>
+        Compliance certifications: <term>ISO 27001</term>, <term>PCI DSS Level 1</term>
+        <br/>
+        <small>Last security audit: March 2025</small></text>
+        <status>Active</status>
+    </requirement>
+</requirements>
